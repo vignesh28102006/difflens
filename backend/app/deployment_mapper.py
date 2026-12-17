@@ -19,7 +19,8 @@ import fnmatch
 import logging
 import os
 import re
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
+import yaml
 from pydantic import BaseModel, Field
 
 logger = logging.getLogger("difflens.deployment_mapper")
@@ -54,14 +55,13 @@ class DeploymentMapper:
     def _parse_simple_yaml(self, content: str) -> Dict[str, Any]:
         """
         Lightweight deterministic YAML parser for docker-compose and workflow structures.
-        Falls back to PyYAML if installed, or uses regex line extraction.
+        Falls back to line extraction when a manifest cannot be parsed.
         """
         try:
-            import yaml
             parsed = yaml.safe_load(content)
             if isinstance(parsed, dict):
                 return parsed
-        except Exception:
+        except yaml.YAMLError:
             pass
 
         # Simple line-based fallback parser
