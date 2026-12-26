@@ -1,3 +1,5 @@
+![DiffLens cover with addition and removal symbols.](.github/assets/project-cover.jpg)
+
 # 🔍 DiffLens — Deterministic Code Risk & Change Intelligence Platform
 
 **DiffLens** is an AI-era code risk analyzer and change intelligence platform for Pull Requests. Unlike LLM-wrapper PR reviewers that hallucinate scores or rely on nondeterministic prompts, DiffLens computes **100% deterministic, reproducible risk scores** using Tree-sitter AST call graphs, test coverage deltas, historical git regression mining, runtime traces, and deployment impact forecasts.
